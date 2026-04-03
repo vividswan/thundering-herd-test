@@ -1,0 +1,29 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+server:
+  tomcat:
+    threads:
+      max: 200
+    max-connections: 10000
+
+queue:
+  scheduler:
+    # none | batch | drip
+    mode: drip
+    # batch mode: 1000ms interval, 175 tokens
+    batch-interval-ms: 1000
+    batch-size: 175
+    # drip mode: 100ms interval, 17 tokens
+    drip-interval-ms: 100
+    drip-size: 17
+
+  token:
+    ttl-seconds: 300
+
+order:
+  processing-time-ms: 200
+  max-concurrent: 50
